@@ -173,7 +173,7 @@ export class TokenBucketRateLimiter {
         allowed: true,
         meta: {
           limit: this.maxTokens,
-          remaining: Math.floor(bucket.tokens),
+          remaining: (bucket.tokens),
           resetAt:
             now +
             ((this.maxTokens - bucket.tokens) / this.refillRate) * 1000,
@@ -193,7 +193,7 @@ export class TokenBucketRateLimiter {
       allowed: false,
       meta: {
         limit: this.maxTokens,
-        remaining: Math.floor(bucket.tokens),
+        remaining: (bucket.tokens),
         resetAt: now + retryAfterMs,
         retryAfterMs,
       },
